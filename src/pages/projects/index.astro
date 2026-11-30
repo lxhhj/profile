@@ -1,0 +1,73 @@
+---
+import { Collapse } from 'astro-pure/user'
+import PageLayout from '@/layouts/CommonPage.astro'
+import ProjectSection from '@/components/projects/ProjectSection.astro'
+---
+
+<PageLayout title='Projects' view>
+  <p class='mb-2'>为解决实际问题而做的产品与练手项目。</p>
+  <p class='text-muted-foreground'>以下为占位演示内容，待替换为真实项目信息。</p>
+
+  <h2 id='projects'>产品项目</h2>
+  <ProjectSection
+    projects={[
+      {
+        name: '✅ TaskFlow',
+        description: '让团队始终保持同频的协作工作区。',
+        links: [{ type: 'github', href: 'https://github.com/lxhhj' }]
+      },
+      {
+        name: '🛍️ ShopHub',
+        description: '在一个清爽的后台里打理整家店铺。',
+        links: [{ type: 'github', href: 'https://github.com/lxhhj' }]
+      },
+      {
+        name: '🤖 ChatEase',
+        description: '一个按你的思路来对话的 AI 伙伴。',
+        links: [{ type: 'github', href: 'https://github.com/lxhhj' }]
+      },
+      {
+        name: '📊 DataLens',
+        description: '把原始表格变成会说话的仪表盘。',
+        links: [{ type: 'github', href: 'https://github.com/lxhhj' }]
+      },
+      {
+        name: '✍️ MiniBlog',
+        description: '用一辆不打扰你的小博客发布想法。',
+        links: [{ type: 'github', href: 'https://github.com/lxhhj' }]
+      },
+      {
+        name: '⛅ WeatherNow',
+        description: '不用看窗外，就知道外面的天气。',
+        links: [{ type: 'github', href: 'https://github.com/lxhhj' }]
+      }
+    ]}
+  />
+
+  <Collapse title='练手项目'>
+    <ProjectSection
+      projects={[
+        {
+          name: '🐣 CodePet',
+          description: '一只盯着你提交记录的桌面小伙伴。',
+          links: [{ type: 'github', href: 'https://github.com/lxhhj' }]
+        },
+        {
+          name: '🗺️ RouteMate',
+          description: '行程站点会自动重排的城市旅行规划。',
+          links: [{ type: 'github', href: 'https://github.com/lxhhj' }]
+        },
+        {
+          name: '📓 NoteNest',
+          description: '为快速记录而生的层级笔记本。',
+          links: [{ type: 'github', href: 'https://github.com/lxhhj' }]
+        },
+        {
+          name: '💪 FitLoop',
+          description: '零负担的每日锻炼循环。',
+          links: [{ type: 'github', href: 'https://github.com/lxhhj' }]
+        }
+      ]}
+    />
+  </Collapse>
+</PageLayout>

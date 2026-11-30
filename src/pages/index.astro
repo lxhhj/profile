@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets'
+
+import { Quote } from 'astro-pure/advanced'
+import { PostPreview } from 'astro-pure/components/pages'
+import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
+import { Button, Card, Icon, Label } from 'astro-pure/user'
+import PageLayout from '@/layouts/BaseLayout.astro'
+import ProjectCard from '@/components/home/ProjectCard.astro'
+import Section from '@/components/home/Section.astro'
+import SkillLayout from '@/components/home/SkillLayout.astro'
+import config from '@/site-config'
+
+const languages = ['JavaScript', 'TypeScript', 'Python']
+const frontend = ['Vue', 'Vite', 'HTML / CSS', '性能优化']
+const backend = ['Node.js', 'MySQL', 'Redis', 'Docker']
+
+const MAX_POSTS = 10
+const allPosts = await getBlogCollection()
+const allPostsByDate = sortMDByDate(allPosts).slice(0, MAX_POSTS)
+
+const imagePath = config.logo.src
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/*.{jpeg,jpg,png,gif,avif,webp}'
+)
+if (!images[imagePath])
+  throw new Error(
+    `"${imagePath}" does not exist in glob: "src/assets/*.{jpeg,jpg,png,gif,avif,webp}"`
+  )
+---
+
+<PageLayout meta={{ title: 'Home' }} highlightColor='#659EB9'>
+  <main class='flex w-full flex-col items-center'>
+    <section class='animate mb-10 flex flex-col items-center gap-y-7' id='content-header'>
+      <Image
+        src={images[imagePath]()}
+        alt={config.logo.alt || 'Profile'}
+        class='h-28 w-auto rounded-full border p-1'
+        loading='eager'
+        fetchpriority='high'
+      />
+
+      <div class='flex flex-col items-center gap-y-4'>
+        <h1 class='text-3xl font-medium'>{config.author}</h1>
+        <div class='flex flex-wrap justify-center gap-x-7 gap-y-3'>
+          <Label title='中国'>
+            <Icon name='location' class='size-5' slot='icon' />
+          </Label>
+          <Label title='GitHub' as='a' href='https://github.com/lxhhj' target='_blank'>
+            <Icon name='github' class='size-5' slot='icon' />
+          </Label>
+        </div>
+      </div>
+    </section>
+
+    <div id='content' class='animate flex flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
+      <Section title='关于'>
+        <p class='text-muted-foreground'>全栈工程师 & 产品构建者</p>
+        <p class='text-muted-foreground'>
+          热爱构建真正解决实际问题的产品 ——
+          从清爽易用的界面，到背后稳定可靠的系统。找到真实的问题，把它简化，然后持续构建直到可用。
+        </p>
+        <Button title='更多关于我' class='w-fit self-end' href='/about' variant='ahead' />
+      </Section>
+      {
+        allPostsByDate.length > 0 && (
+          <Section title='博客'>
+            <ul class='flex flex-col gap-y-1.5 sm:gap-y-2'>
+              {allPostsByDate.map((p) => (
+                <li class='flex flex-col gap-x-2 sm:flex-row'>
+                  <PostPreview post={p} />
+                </li>
+              ))}
+            </ul>
+            <Button title='更多文章' class='w-fit self-end' href='/blog' variant='ahead' />
+          </Section>
+        )
+      }
+
+      <Section title='教育'>
+        <Card
+          heading='格林菲尔德大学'
+          subheading='计算机科学与技术（占位内容，待替换）'
+          date='2016 – 2020'
+        />
+      </Section>
+
+      <Section title='网站列表'>
+        <div class='grid grid-cols-1 gap-3 sm:grid-cols-2'>
+          <ProjectCard
+            href='/projects'
+            heading='TaskFlow'
+            subheading='让团队始终保持同频的协作工作区。'
+            imagePath='/src/assets/projects/1.avif'
+          />
+          <ProjectCard
+            href='/projects'
+            heading='ShopHub'
+            subheading='在一个清爽的后台里打理整家店铺。'
+            imagePath='/src/assets/projects/2.avif'
+          />
+          <ProjectCard
+            href='/projects'
+            heading='ChatEase'
+            subheading='一个按你的思路来对话的 AI 伙伴。'
+            imagePath='/src/assets/projects/3.avif'
+          />
+          <ProjectCard
+            href='/projects'
+            heading='更多项目'
+            subheading='查看完整项目列表'
+            imagePath='/src/assets/projects/4.avif'
+          />
+        </div>
+      </Section>
+
+      <Section title='技能'>
+        <SkillLayout title='语言' skills={languages} />
+        <SkillLayout title='前端' skills={frontend} />
+        <SkillLayout title='后端' skills={backend} />
+      </Section>
+    </div>
+    <Quote class='mt-12' />
+  </main>
+</PageLayout>
