@@ -143,6 +143,10 @@ const themeColors = {
 }
 
 const rules: Rule<object>[] = [
+  // 用户要求（2026-12-01）：全局注释掉 .font-medium 的 font-weight: 500。
+  // 用同名空规则覆盖 preset；需要恢复时注释掉这一条即可。
+  // 注意：这会影响所有使用 font-medium 的地方（文章标题/菜单项/TOC 高亮等）。
+  ['font-medium', () => ''],
   // Fix unocss presetMini
   [
     'sr-only',

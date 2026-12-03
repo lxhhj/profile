@@ -29,20 +29,20 @@ interface Props {
 const { page, uniqueTags, collectionsCount } = Astro.props
 
 const meta = {
-  description: 'Some posts or archives of my blog',
-  title: 'Blog'
+  description: '文章与攻略——构建日志、前端与部署实战笔记',
+  title: '文章与攻略'
 }
 
 const paginationProps = {
   ...(page.url.prev && {
     prevUrl: {
-      text: `← Previous Posts`,
+      text: `← 上一页`,
       url: page.url.prev
     }
   }),
   ...(page.url.next && {
     nextUrl: {
-      text: `Next Posts →`,
+      text: `下一页 →`,
       url: page.url.next
     }
   })
@@ -53,21 +53,36 @@ const paginationProps = {
   <Button title='Back' href='/' variant='back' />
   <main class='mt-6 lg:mt-10'>
     <div id='content-header' class='animate'>
-      <h1 class='mb-6 mt-6 text-3xl font-medium sm:mt-10'>Blog</h1>
+      <h1 class='mb-3 mt-6 text-3xl font-medium sm:mt-10'>文章与攻略</h1>
+      <p class='mb-5 max-w-2xl text-sm leading-relaxed text-muted-foreground'>
+        记录用过的工具、做产品的过程和具体任务攻略，把构建中踩过的坑整理成可复用的经验。（占位内容，会持续补充）
+      </p>
+      <nav class='mb-7 flex flex-wrap gap-2' aria-label='按主题阅读文章'>
+        {
+          uniqueTags.map((tag) => (
+            <a
+              class='rounded-md border border-border px-3 py-2 text-xs transition-colors hover:border-primary/50 hover:text-primary'
+              href={`/tags/${tag}`}
+            >
+              {tag}
+            </a>
+          ))
+        }
+      </nav>
     </div>
     {
       page.data.length === 0 ? (
-        <p>No posts yet.</p>
+        <p>暂无文章。</p>
       ) : (
         <div class='grid gap-y-16 sm:grid-cols-[3fr_1fr] sm:gap-x-8'>
           <section aria-label='Blog posts list' class='animate' id='content'>
             {/* header */}
             <div class='mb-3 flex flex-col justify-between text-sm sm:mb-5 sm:flex-row'>
               <span class='text-muted-foreground'>
-                Page {page.currentPage} - Showing {page.data.length} of {collectionsCount} posts
+                第 {page.currentPage} 页 · 显示 {page.data.length} / 共 {collectionsCount} 篇
               </span>
               <a aria-label='View all blog by years' href='/archives' data-astro-prefetch>
-                View all posts by years →
+                按年份查看全部归档 →
               </a>
             </div>
             {/* posts */}
@@ -84,7 +99,7 @@ const paginationProps = {
             <aside class='animate' id='sidebar'>
               <h2 class='mb-4 flex items-center text-lg font-medium'>
                 <Icon name='tag-2' class='me-2' />
-                Tags
+                标签
               </h2>
               <ul class='text-bgColor flex flex-wrap gap-2'>
                 {
@@ -98,7 +113,7 @@ const paginationProps = {
               </ul>
               <span class='mt-4 block sm:text-end'>
                 <a aria-label='View all blog categories' href='/tags' data-astro-prefetch>
-                  View all →
+                  查看全部 →
                 </a>
               </span>
             </aside>

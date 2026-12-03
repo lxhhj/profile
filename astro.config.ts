@@ -1,4 +1,5 @@
 import { rehypeHeadingIds } from '@astrojs/markdown-remark'
+import vue from '@astrojs/vue'
 import AstroPureIntegration from 'astro-pure'
 import { defineConfig, fontProviders, svgoOptimizer } from 'astro/config'
 import rehypeKatex from 'rehype-katex'
@@ -27,6 +28,8 @@ export default defineConfig({
   site: 'https://lxhhj.bond',
   trailingSlash: 'never',
   server: { host: true },
+  // 关闭开发模式页面下方的 Astro Dev Toolbar
+  devToolbar: { enabled: false },
   // https://docs.astro.build/en/guides/prefetch/
   prefetch: {
     // prefetchAll: true,
@@ -119,7 +122,9 @@ export default defineConfig({
     // astro-pure will automatically add sitemap, mdx & unocss
     // sitemap(),
     // mdx(),
-    AstroPureIntegration(config)
+    AstroPureIntegration(config),
+    // Vue islands（关于页交互区块：丝绸背景/贴纸抖动/物理药丸）
+    vue()
   ],
 
   // [Experimental]

@@ -1,23 +1,14 @@
 ---
 import { Image } from 'astro:assets'
 
-import { Quote } from 'astro-pure/advanced'
-import { PostPreview } from 'astro-pure/components/pages'
 import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
-import { Button, Card, Icon, Label } from 'astro-pure/user'
+import { Icon } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
-import ProjectCard from '@/components/home/ProjectCard.astro'
-import Section from '@/components/home/Section.astro'
-import SkillLayout from '@/components/home/SkillLayout.astro'
 import config from '@/site-config'
+import { products } from '@/data/products'
 
-const languages = ['JavaScript', 'TypeScript', 'Python']
-const frontend = ['Vue', 'Vite', 'HTML / CSS', '性能优化']
-const backend = ['Node.js', 'MySQL', 'Redis', 'Docker']
-
-const MAX_POSTS = 10
 const allPosts = await getBlogCollection()
-const allPostsByDate = sortMDByDate(allPosts).slice(0, MAX_POSTS)
+const posts = sortMDByDate(allPosts)
 
 const imagePath = config.logo.src
 const images = import.meta.glob<{ default: ImageMetadata }>(
@@ -27,99 +18,379 @@ if (!images[imagePath])
   throw new Error(
     `"${imagePath}" does not exist in glob: "src/assets/*.{jpeg,jpg,png,gif,avif,webp}"`
   )
+
+const dateFormatter = new Intl.DateTimeFormat('zh-CN', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric'
+})
+
+
+// 产品过滤按钮(全部 + 按类型计数)
+const productCats = [...new Set(products.map((p) => p.cat))]
+const productFilters = [
+  { key: 'all', label: '全部', count: products.length },
+  ...productCats.map((cat) => ({
+    key: cat,
+    label: cat,
+    count: products.filter((p) => p.cat === cat).length
+  }))
+]
+
+// 文章过滤按钮(全部 + 前 5 个高频标签)
+const tagCounts = new Map<string, number>()
+for (const post of posts) {
+  for (const tag of post.data.tags) tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1)
+}
+const topTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5)
+const postFilters = [
+  { key: 'all', label: '全部' },
+  ...topTags.map(([tag]) => ({ key: tag, label: tag }))
+]
+
+const pad = (n: number) => String(n).padStart(2, '0')
 ---
 
 <PageLayout meta={{ title: 'Home' }} highlightColor='#659EB9'>
   <main class='flex w-full flex-col items-center'>
-    <section class='animate mb-10 flex flex-col items-center gap-y-7' id='content-header'>
-      <Image
-        src={images[imagePath]()}
-        alt={config.logo.alt || 'Profile'}
-        class='h-28 w-auto rounded-full border p-1'
-        loading='eager'
-        fetchpriority='high'
-      />
-
-      <div class='flex flex-col items-center gap-y-4'>
-        <h1 class='text-3xl font-medium'>{config.author}</h1>
-        <div class='flex flex-wrap justify-center gap-x-7 gap-y-3'>
-          <Label title='中国'>
-            <Icon name='location' class='size-5' slot='icon' />
-          </Label>
-          <Label title='GitHub' as='a' href='https://github.com/lxhhj' target='_blank'>
-            <Icon name='github' class='size-5' slot='icon' />
-          </Label>
-        </div>
+    <section
+      class='animate mb-12 flex flex-col items-center gap-y-3.5 px-4 text-center sm:gap-y-4'
+      id='content-header'
+    >
+      <div class='relative'>
+        <Image
+          src={images[imagePath]()}
+          alt={config.logo.alt || 'Profile'}
+          class='size-28 rounded-full border-4 border-background bg-background object-cover shadow-xl ring-2 ring-border/70 transition-all duration-300 hover:scale-105 hover:ring-primary/60 hover:shadow-primary/20 sm:size-32'
+          loading='eager'
+          fetchpriority='high'
+        />
       </div>
+
+      <div class='flex flex-col items-center gap-y-1.5'>
+        <h1 class='text-2xl font-bold tracking-tight text-foreground sm:text-3xl'>
+          你好，我是柳晓黑胡椒
+        </h1>
+        <p class='text-sm text-muted-foreground'>学的是电子与通信，做的是软件全栈。</p>
+        <p class='max-w-xl text-sm leading-relaxed text-muted-foreground'>
+          主业做测绘遥感行业的 WebGIS 平台，工作之外做一些 Web 应用、AI 问答与效率小工具。
+        </p>
+        <p class='max-w-xl text-sm leading-relaxed text-muted-foreground'>
+          这里放着我做的产品，也记录用过的方法和遇到的问题。
+        </p>
+      </div>
+
+      <div class='flex flex-wrap items-center justify-center gap-2.5 text-xs'>
+        <button
+          type='button'
+          id='open-wechat-mp-dialog'
+          class='inline-flex cursor-pointer items-center gap-x-2 rounded-md border border-primary/35 bg-primary/8 px-3 py-1.5 text-xs text-foreground shadow-xs transition-colors hover:border-primary/65 hover:bg-primary/14'
+        >
+          <span class='font-semibold text-primary'>公众号</span>
+          <span class='font-semibold'>柳晓Ai</span>
+          <span class='rounded-sm bg-primary/15 px-1.5 py-0.5 text-[10px] font-semibold text-primary'>扫码</span>
+        </button>
+        <button
+          type='button'
+          id='copy-wechat-id'
+          class='inline-flex items-center gap-x-2 rounded-md border border-border/80 bg-background/90 px-3 py-1.5 font-mono text-muted-foreground shadow-xs transition-colors hover:border-primary/50 hover:text-foreground'
+        >
+          <span class='font-sans font-semibold text-primary'>微信</span>
+          <span>goodluckforliuk</span>
+        </button>
+        <a
+          href='https://github.com/lxhhj'
+          target='_blank'
+          rel='noopener noreferrer'
+          class='flex flex-row items-center justify-center gap-x-2 rounded-md transition-all hover:opacity-75'
+        >
+          <Icon name='github' class='size-3.5' />
+          <p>GitHub</p>
+        </a>
+        <a
+          href='https://x.com/liukun488669876'
+          target='_blank'
+          rel='noopener noreferrer'
+          class='flex flex-row items-center justify-center gap-x-2 rounded-md transition-all hover:opacity-75'
+        >
+          <Icon name='x' class='size-3.5' />
+          <p>X (Twitter)</p>
+        </a>
+        <a
+          href='mailto:liukun6356@gmail.com'
+          class='flex flex-row items-center justify-center gap-x-2 rounded-md transition-all hover:opacity-75'
+        >
+          <Icon name='email' class='size-3.5' />
+          <p>Email</p>
+        </a>
+      </div>
+
+      <dialog
+        id='wechat-mp-dialog'
+        closedby='any'
+        aria-labelledby='wechat-mp-dialog-title'
+        class='m-auto w-[min(92vw,22rem)] rounded-xl border border-border bg-background p-5 text-center text-foreground shadow-xl'
+      >
+        <div class='flex flex-col items-center gap-y-3'>
+          <span class='rounded-md border border-primary/25 bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary'>
+            微信公众号
+          </span>
+          <h2 id='wechat-mp-dialog-title' class='text-lg font-semibold text-foreground'>柳晓Ai</h2>
+          <p class='text-xs leading-relaxed text-muted-foreground'>
+            持续记录全栈开发实战、产品经营思路与效率工具折腾过程——把代码做成产品，把产品做成生意，都是自己下场干过的。
+          </p>
+          <div class='my-1 overflow-hidden rounded-lg border border-border/80 bg-white p-2 shadow-xs'>
+            <img
+              src='/images/wechat-mp-qrcode.jpg'
+              alt='柳晓Ai公众号二维码'
+              width='160'
+              height='160'
+              loading='lazy'
+              decoding='async'
+              class='size-40 object-contain'
+            />
+          </div>
+          <p class='font-mono text-[11px] text-muted-foreground'>微信号：goodluckforliuk</p>
+          <div class='mt-1 flex w-full items-center justify-center gap-2.5'>
+            <button
+              type='button'
+              id='copy-wechat-mp'
+              class='inline-flex flex-1 cursor-pointer items-center justify-center rounded-md bg-primary px-3 py-2 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90'
+            >
+              复制公众号名称
+            </button>
+            <form method='dialog' class='shrink-0'>
+              <button
+                type='submit'
+                class='inline-flex cursor-pointer items-center justify-center rounded-md border border-border px-3.5 py-2 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground'
+              >
+                关闭
+              </button>
+            </form>
+          </div>
+        </div>
+      </dialog>
     </section>
 
-    <div id='content' class='animate flex flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
-      <Section title='关于'>
-        <p class='text-muted-foreground'>全栈工程师 & 产品构建者</p>
-        <p class='text-muted-foreground'>
-          热爱构建真正解决实际问题的产品 ——
-          从清爽易用的界面，到背后稳定可靠的系统。找到真实的问题，把它简化，然后持续构建直到可用。
-        </p>
-        <Button title='更多关于我' class='w-fit self-end' href='/about' variant='ahead' />
-      </Section>
-      {
-        allPostsByDate.length > 0 && (
-          <Section title='博客'>
-            <ul class='flex flex-col gap-y-1.5 sm:gap-y-2'>
-              {allPostsByDate.map((p) => (
-                <li class='flex flex-col gap-x-2 sm:flex-row'>
-                  <PostPreview post={p} />
-                </li>
-              ))}
-            </ul>
-            <Button title='更多文章' class='w-fit self-end' href='/blog' variant='ahead' />
-          </Section>
-        )
-      }
-
-      <Section title='教育'>
-        <Card
-          heading='格林菲尔德大学'
-          subheading='计算机科学与技术（占位内容，待替换）'
-          date='2016 – 2020'
-        />
-      </Section>
-
-      <Section title='网站列表'>
-        <div class='grid grid-cols-1 gap-3 sm:grid-cols-2'>
-          <ProjectCard
+    <div id='content' class='animate flex w-full max-w-[70rem] flex-col gap-y-14 px-6'>
+      {/* 产品与工具 */}
+      <section id='products'>
+        <div class='mb-5 flex flex-wrap items-baseline justify-between gap-2'>
+          <div>
+            <div class='flex items-center gap-x-2'>
+              <span class='rounded-md border border-primary/25 bg-primary/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-primary'>
+                独立产品矩阵
+              </span>
+              <span class='font-mono text-xs text-muted-foreground'>部分公开产品与工具</span>
+            </div>
+            <h2 class='mt-2 text-xl font-semibold text-foreground'>产品与工具</h2>
+            <p class='mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground'>
+              从协作、电商后台到 AI 问答与生活小工具，都是为解决实际问题而做的小产品。
+            </p>
+          </div>
+          <a
             href='/projects'
-            heading='TaskFlow'
-            subheading='让团队始终保持同频的协作工作区。'
-            imagePath='/src/assets/projects/1.avif'
-          />
-          <ProjectCard
-            href='/projects'
-            heading='ShopHub'
-            subheading='在一个清爽的后台里打理整家店铺。'
-            imagePath='/src/assets/projects/2.avif'
-          />
-          <ProjectCard
-            href='/projects'
-            heading='ChatEase'
-            subheading='一个按你的思路来对话的 AI 伙伴。'
-            imagePath='/src/assets/projects/3.avif'
-          />
-          <ProjectCard
-            href='/projects'
-            heading='更多项目'
-            subheading='查看完整项目列表'
-            imagePath='/src/assets/projects/4.avif'
-          />
+            class='text-sm text-muted-foreground no-underline transition-colors hover:text-primary'
+          >
+            查看产品与工具页 →
+          </a>
         </div>
-      </Section>
+        <div class='filter-group not-prose mt-4 flex flex-wrap gap-2' data-target='product-grid' data-match='exact'>
+          {
+            productFilters.map((f, i) => (
+              <button
+                class='category-pill'
+                data-filter={f.key}
+                data-active={i === 0 ? 'true' : 'false'}
+                type='button'
+              >
+                {f.label}
+              </button>
+            ))
+          }
+        </div>
+        <div id='product-grid' class='not-prose mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4'>
+          {
+            products.map((p) => (
+              <article class='home-card group flex flex-col justify-between' data-tags={p.cat}>
+                <div>
+                  <div class='flex items-start gap-3.5'>
+                    <span class='flex size-11 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-muted/20 text-2xl shadow-2xs'>
+                      {p.emoji}
+                    </span>
+                    <div class='min-w-0 flex-1'>
+                      <h3 class='text-sm font-semibold leading-snug text-foreground transition-colors group-hover:text-primary sm:text-base'>
+                        <a href={p.link} target='_blank' rel='noopener noreferrer' class='text-inherit no-underline'>
+                          {p.name}
+                        </a>
+                      </h3>
+                      <div class='mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground'>
+                        <span class='rounded-md border border-primary/20 bg-primary/10 px-2 py-0.5 font-mono text-[11px] font-medium text-primary'>
+                          {p.tags[0]}
+                        </span>
+                        {p.tags.slice(1).map((t) => (
+                          <span class='rounded-md border border-border/60 bg-muted/80 px-2 py-0.5 text-[11px] font-normal text-muted-foreground'>
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <p class='mt-3 text-xs leading-relaxed text-muted-foreground'>{p.desc}</p>
+                  <p class='mt-2.5 rounded-sm border border-border/45 bg-muted/40 px-2.5 py-1.5 text-[11px] leading-snug text-muted-foreground'>
+                    <span class='font-medium text-foreground/85'>适合谁用：</span>
+                    <span>{p.scene}</span>
+                  </p>
+                </div>
+                <div class='mt-3.5 flex items-center justify-between gap-2 border-t border-border/45 pt-2.5 text-xs'>
+                  <span class='text-muted-foreground'>{p.cat}</span>
+                  <a href={p.link} target='_blank' rel='noopener noreferrer' class='font-medium text-primary no-underline hover:underline'>
+                    查看项目 ↗
+                  </a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+        <div class='mt-4 text-right'>
+          <a href='/projects' class='text-xs text-muted-foreground no-underline transition-colors hover:text-primary'>
+            更多公开产品与工具 →
+          </a>
+        </div>
+      </section>
 
-      <Section title='技能'>
-        <SkillLayout title='语言' skills={languages} />
-        <SkillLayout title='前端' skills={frontend} />
-        <SkillLayout title='后端' skills={backend} />
-      </Section>
+      {/* 文章与攻略 */}
+      <section id='articles'>
+        <div class='mb-5 flex flex-wrap items-baseline justify-between gap-2'>
+          <div>
+            <div class='flex items-center gap-x-2'>
+              <span class='rounded-md border border-primary/25 bg-primary/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-primary'>
+                实战与攻略
+              </span>
+              <span class='font-mono text-xs text-muted-foreground'>按话题筛选文章</span>
+            </div>
+            <h2 class='mt-2 text-xl font-semibold text-foreground'>文章与攻略</h2>
+            <p class='mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground'>
+              构建日志、前端与部署实战笔记——把做产品时用过的方法、遇到的问题和处理过程写下来。
+            </p>
+          </div>
+          <a
+            href='/blog'
+            class='text-sm text-muted-foreground no-underline transition-colors hover:text-primary'
+          >
+            查看文章与攻略页 →
+          </a>
+        </div>
+        <div class='filter-group not-prose mt-4 flex flex-wrap gap-2' data-target='article-grid'>
+          {
+            postFilters.map((f, i) => (
+              <button
+                class='category-pill'
+                data-filter={f.key}
+                data-active={i === 0 ? 'true' : 'false'}
+                type='button'
+              >
+                {f.label}
+              </button>
+            ))
+          }
+        </div>
+        <div id='article-grid' class='not-prose mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4'>
+          {
+            posts.map((post) => (
+              <article class='home-card group flex flex-col justify-between' data-tags={post.data.tags.join(' ')}>
+                <div>
+                  <div class='flex items-center justify-between gap-2'>
+                    <span class='rounded-md border border-primary/20 bg-primary/10 px-2 py-0.5 font-mono text-[11px] font-medium text-primary'>
+                      {post.data.tags[0]}
+                    </span>
+                    <span class='text-[11px] text-muted-foreground'>
+                      {dateFormatter.format(post.data.publishDate)}
+                    </span>
+                  </div>
+                  <h3 class='mt-2.5 text-base font-bold leading-snug text-foreground transition-colors group-hover:text-primary'>
+                    <a href={`/blog/${post.id}`} class='text-inherit no-underline'>
+                      {post.data.title}
+                    </a>
+                  </h3>
+                  <p class='mt-2 text-xs leading-relaxed text-muted-foreground'>{post.data.description}</p>
+                </div>
+                <div class='mt-3.5 flex items-center justify-between gap-2 border-t border-border/45 pt-2.5 text-xs'>
+                  <span class='text-muted-foreground'>{post.data.tags.join(' / ')}</span>
+                  <a href={`/blog/${post.id}`} class='font-medium text-primary no-underline hover:underline'>
+                    阅读全文 ↗
+                  </a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+        <div class='mt-4 text-right'>
+          <a href='/blog' class='text-xs text-muted-foreground no-underline transition-colors hover:text-primary'>
+            查看全部文章与攻略 →
+          </a>
+        </div>
+      </section>
     </div>
-    <Quote class='mt-12' />
   </main>
 </PageLayout>
+
+<script>
+  // 列表过滤 + 默认显示上限(6 个):超出部分用「显示更多」展开
+  // data-match="exact" 时整串匹配(分类名可含空格),否则按空格拆分为多标签匹配
+  const LIMIT = 6
+
+  document.querySelectorAll<HTMLElement>('.filter-group').forEach((group) => {
+    const grid = document.getElementById(group.dataset.target || '')
+    if (!grid) return
+    const cards = Array.from(grid.children) as HTMLElement[]
+    const exact = group.dataset.match === 'exact'
+    let filter = 'all'
+    let expanded = false
+
+    const apply = () => {
+      let shown = 0
+      let matches = 0
+      cards.forEach((card) => {
+        const raw = (card.dataset.tags || '').trim()
+        const match =
+          filter === 'all' || (exact ? raw === filter : raw.split(/\s+/).includes(filter))
+        if (match) matches++
+        const visible = match && (expanded || shown < LIMIT)
+        card.style.display = visible ? '' : 'none'
+        if (visible) shown++
+      })
+    }
+
+    group.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]')
+      if (!btn) return
+      group.querySelectorAll('button').forEach((b) => {
+        b.dataset.active = b === btn ? 'true' : 'false'
+      })
+      filter = btn.dataset.filter || 'all'
+      expanded = false
+      apply()
+    })
+
+    apply()
+  })
+
+  // 公众号弹窗 + 微信号复制(占位内容来自参考站,上线前替换为自己的)
+  const dlg = document.getElementById('wechat-mp-dialog')
+  document.getElementById('open-wechat-mp-dialog')?.addEventListener('click', () => dlg?.showModal())
+  dlg?.addEventListener('click', (e) => {
+    if (e.target === dlg) dlg.close()
+  })
+
+  const copyText = async (text, label) => {
+    try {
+      await navigator.clipboard.writeText(text)
+      document.dispatchEvent(new CustomEvent('toast', { detail: { message: `已复制${label}` } }))
+    } catch {
+      document.dispatchEvent(new CustomEvent('toast', { detail: { message: label + '：' + text } }))
+    }
+  }
+  document.getElementById('copy-wechat-mp')?.addEventListener('click', () => copyText('柳晓Ai', '公众号名称'))
+  document.getElementById('copy-wechat-id')?.addEventListener('click', () => copyText('goodluckforliuk', '微信号'))
+</script>

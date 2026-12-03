@@ -1,135 +1,271 @@
 ---
-import { Button, Collapse, Timeline } from 'astro-pure/user'
+import { Spoiler } from 'astro-pure/user'
 import PageLayout from '@/layouts/CommonPage.astro'
-import Substats from '@/components/about/Substats.astro'
-import ToolSection from '@/components/about/ToolSection.astro'
+import { products as productsData } from '@/data/products'
+import StackPhysics from '@/components/about/StackPhysics.vue'
 
 const headings = [
-  { depth: 2, slug: 'skills-tools', text: '技能与工具' },
-  { depth: 2, slug: 'social-networks', text: '社交账号' },
-  { depth: 2, slug: 'about-site', text: '关于本站' }
+  { depth: 2, slug: 'hello', text: '你好，我是柳晓黑胡椒' },
+  { depth: 2, slug: 'products', text: '做过的一些产品' },
+  { depth: 2, slug: 'writing', text: '写作和学习' },
+  { depth: 2, slug: 'what-i-do', text: '我能做什么' },
+  { depth: 2, slug: 'tech-stack', text: '技术栈' },
+  { depth: 2, slug: 'contact', text: '联系我' }
 ]
+
+const whatIDo = [
+  '0到1产品构建',
+  '全栈开发',
+  '前端架构',
+  '后端开发',
+  'AI 应用开发',
+  '移动端开发',
+  '性能优化',
+  '数据库设计',
+  'DevOps 与部署',
+  '团队协作管理'
+]
+
+const stackPills = [
+  { slug: 'vue', label: 'Vue', color: '#42b883' },
+  { slug: 'typescript', label: 'TypeScript', color: '#3178c6' },
+  { slug: 'javascript', label: 'JavaScript', color: '#f7df1e', dark: true },
+  { slug: 'nodedotjs', label: 'Node.js', color: '#5fa04e' },
+  { slug: 'vite', label: 'Vite', color: '#646cff' },
+  { slug: 'pinia', label: 'Pinia', color: '#f7d336', dark: true },
+  { slug: 'python', label: 'Python', color: '#3776ab' },
+  { slug: 'docker', label: 'Docker', color: '#2496ed' },
+  { slug: 'mysql', label: 'MySQL', color: '#4479a1' },
+  { slug: 'redis', label: 'Redis', color: '#ff4438' },
+  { slug: 'git', label: 'Git', color: '#f05032' },
+  { slug: 'linux', label: 'Linux', color: '#fcc624', dark: true }
+]
+
+// 产品卡片（占位数据，来自个人作品集）
+const products = productsData
+
+// chip 随机贴纸抖动量（按索引确定性计算，与 vue-portfolio 一致）
+function chipJitter(i) {
+  const h1 = Math.sin(i * 127.1 + 1.3) * 43758.5453
+  const h2 = Math.sin(i * 269.5 + 2.7) * 12345.6789
+  const h3 = Math.sin(i * 419.2 + 4.1) * 9876.54321
+  const r1 = h1 - Math.floor(h1)
+  const r2 = h2 - Math.floor(h2)
+  const r3 = h3 - Math.floor(h3)
+  return {
+    '--jr': `${((r1 - 0.5) * 5).toFixed(2)}deg`,
+    '--jx': `${((r2 - 0.5) * 6).toFixed(1)}px`,
+    '--jy': `${((r3 - 0.5) * 5).toFixed(1)}px`,
+    '--dur': `${(3.5 + r1 * 2.5).toFixed(2)}s`,
+    '--del': `${(-r2 * 3).toFixed(2)}s`
+  }
+}
 ---
 
-<PageLayout title='About' {headings}>
-  <p>全栈工程师 & 产品构建者</p>
+<PageLayout title='关于我' {headings} comment view>
+  {/* hello */}
+  <h2 id='hello'>你好，我是柳晓黑胡椒</h2>
   <p>
-    热爱构建真正解决实际问题的产品 ——
-    从清爽易用的界面，到背后稳定可靠的系统。找到真实的问题，把它简化，然后持续构建直到可用。
+    你好！我是<strong>柳晓黑胡椒</strong>。一名喜欢把想法变成实用、精工软件的全栈工程师。我关注产品的整体
+    —— 从产品思考、系统设计，到动手写代码。
   </p>
-  <p> motto: 保持饥饿，保持愚蠢。 </p>
+  <p>
+    这些年我做过 Web 平台、后端服务、数据工具和移动应用。领域在变，但方法始终不变：找到真实的问题，把它简化，然后持续构建直到可用。
+  </p>
+  <p>我热爱创造。我的目标是用能真正跑起来的产品，让日常生活更轻松一点 —— 同时在路上不断学习。</p>
+  <p>
+    motto: 保持饥饿，保持愚蠢。
+    <Spoiler>这里可以夹私货：名字里的「黑胡椒」，是因为喜欢的角色总戴着那顶帽子。</Spoiler>
+  </p>
 
-  {/* skills-tools */}
-  <h2 id='skills-tools'>技能与工具</h2>
-  <p>日常开发中使用的工具与环境：</p>
-  <ToolSection
-    class='mb-5'
-    title='开发'
-    tools={[
-      {
-        name: 'VS Code',
-        description: '主力 IDE',
-        href: 'https://code.visualstudio.com/',
-        icon: import('@/assets/tools/vscode.svg?raw')
-      },
-      {
-        name: 'Chrome',
-        description: '浏览器',
-        href: 'https://www.google.com/chrome/',
-        icon: import('@/assets/tools/chrome.svg?raw')
-      },
-      {
-        name: 'Notion',
-        description: '笔记与知识库',
-        href: 'https://www.notion.so/',
-        icon: import('@/assets/tools/notion.svg?raw')
-      },
-      {
-        name: 'Typora',
-        description: 'Markdown 编辑器',
-        href: 'https://typora.io/',
-        icon: import('@/assets/tools/typora.svg?raw')
-      }
-    ]}
-  />
-  <ToolSection
-    class='mb-5'
-    title='环境'
-    tools={[
-      {
-        name: 'Windows 11',
-        description: '日常开发系统',
-        href: 'https://www.microsoft.com/windows/windows-11',
-        icon: import('@/assets/tools/windows11.svg?raw')
-      },
-      {
-        name: 'Ubuntu',
-        description: '服务器系统',
-        href: 'https://ubuntu.com/',
-        icon: import('@/assets/tools/ubuntu.svg?raw')
-      }
-    ]}
-  />
+  {/* products */}
+  <h2 id='products'>做过的一些产品</h2>
+  <p>
+    我做了一些协作、电商后台、AI 问答、数据处理和日常记录方向的小产品，也有静态站点与生活小工具。下面是其中几个代表：
+  </p>
+  <div class='not-prose my-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4'>
+    {
+      products.map((p) => (
+        <article class='group flex flex-col justify-between rounded-md border border-border/75 bg-background/85 p-4.5 transition-all hover:border-primary/45 hover:bg-muted/25 hover:-translate-y-0.5 hover:shadow-md'>
+          <div>
+            <div class='flex items-start gap-3.5'>
+              <span class='flex size-11 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-muted/20 text-2xl shadow-2xs'>
+                {p.emoji}
+              </span>
+              <div class='min-w-0 flex-1'>
+                <h3 class='text-sm font-semibold leading-snug text-foreground transition-colors group-hover:text-primary sm:text-base'>
+                  <a href={p.link} target='_blank' rel='noopener noreferrer' class='text-inherit no-underline'>
+                    {p.name}
+                  </a>
+                </h3>
+                <div class='mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground'>
+                  <span class='rounded-md border border-primary/20 bg-primary/10 px-2 py-0.5 font-mono text-[11px] font-medium text-primary'>
+                    {p.tags[0]}
+                  </span>
+                  {p.tags.slice(1).map((t) => (
+                    <span class='rounded-md border border-border/60 bg-muted/80 px-2 py-0.5 text-[11px] font-normal text-muted-foreground'>
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <p class='mt-3 text-xs leading-relaxed text-muted-foreground'>{p.desc}</p>
+            <p class='mt-2.5 rounded-sm border border-border/45 bg-muted/40 px-2.5 py-1.5 text-[11px] leading-snug text-muted-foreground'>
+              <span class='font-medium text-foreground/85'>适合谁用：</span>
+              <span>{p.scene}</span>
+            </p>
+          </div>
+          <div class='mt-3.5 flex items-center justify-between gap-2 border-t border-border/45 pt-2.5 text-xs'>
+            <div />
+            <a href={p.link} target='_blank' rel='noopener noreferrer' class='font-medium text-primary no-underline hover:underline'>
+              查看项目 ↗
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+  <p>更多项目可以在<a href='/projects' target='_blank'>项目页</a>查看。</p>
 
-  {/* social-networks */}
-  <h2 id='social-networks'>社交账号</h2>
-  <p>可以在这些地方找到我：</p>
-  <Substats
-    stats={[
-      {
-        platform: 'GitHub',
-        icon: 'github',
-        link: 'https://github.com/lxhhj',
-        text: 'followers',
-        api: 'github/lxhhj'
-      }
-    ]}
-  />
+  {/* writing */}
+  <h2 id='writing'>写作和学习</h2>
+  <p>
+    我会把做产品过程中用过的工具、遇到的问题和处理过程写下来，<a href='/blog' target='_blank'>博客</a>里主要是构建日志、前端与部署相关的实战笔记，也可以按<a href='/tags' target='_blank'>标签</a>或<a href='/archives' target='_blank'>归档</a>浏览。
+  </p>
+  <p>看到感兴趣的方向，会动手做点小东西验证想法，再记录过程中的发现。</p>
 
-  {/* about-site */}
-  <h2 id='about-site'>关于本站</h2>
-  <p>网站大事记：</p>
-  <Timeline
-    events={[
-      {
-        date: '2026-11-18',
-        content:
-          '个人作品集站点首次上线（基于 <a href="https://vuejs.org/" target="_blank">Vue 3</a> 构建）'
-      },
-      {
-        date: '2026-11-26',
-        content:
-          '切换自定义域名 <a href="https://lxhhj.bond/" target="_blank">lxhhj.bond</a>，GIS 演示迁至 gispro 子域'
-      },
-      {
-        date: '2026-11-30',
-        content:
-          '整站重构为 <a href="https://astro.build/" target="_blank">Astro</a> 内容站（基于 <a href="https://github.com/cworld1/astro-theme-pure" target="_blank">Astro Theme Pure</a>），个人产品空间正式起步'
-      }
-    ]}
-  />
-  <p>本站的顺利运行依赖以下优秀的项目与服务：</p>
+  {/* what-i-do */}
+  <h2 id='what-i-do'>我能做什么</h2>
+  <div class='about-wi-panel not-prose'>
+    {
+      whatIDo.map((item, i) => (
+        <span class={`wchip ${i % 2 === 0 ? 'solid' : 'ghost'}`} style={chipJitter(i)}>
+          {item}
+        </span>
+      ))
+    }
+  </div>
+
+  {/* tech-stack */}
+  <h2 id='tech-stack'>技术栈</h2>
+  <div class='stack-shell not-prose'>
+    <StackPhysics client:visible pills={stackPills} />
+  </div>
+
+  {/* contact */}
+  <h2 id='contact'>联系我</h2>
+  <p>如果你也在做产品，或想聊聊全栈开发、GIS 可视化和合作，欢迎通过以下方式找到我：</p>
   <ul>
     <li>
-      域名： <a href='https://www.aliyun.com/' target='_blank'>阿里云</a>（lxhhj.bond）
+      <strong>GitHub</strong>：<a href='https://github.com/lxhhj' target='_blank' rel='noopener noreferrer'>@lxhhj</a>（代码和开源项目）
     </li>
     <li>
-      框架与主题： <a href='https://astro.build/' target='_blank'>Astro</a> +
-      <a href='https://github.com/cworld1/astro-theme-pure' target='_blank'>Astro Theme Pure</a>
+      <strong>X (Twitter)</strong>：<a href='https://x.com/liukun488669876' target='_blank' rel='noopener noreferrer'>@liukun488669876</a>（日常更新）
     </li>
     <li>
-      站点托管： <a href='https://pages.github.com/' target='_blank'>GitHub Pages</a>
+      <strong>邮箱</strong>：<code class='rounded-md border border-border/80 bg-muted/80 px-2.5 py-1 text-xs font-mono font-medium text-primary'>liukun6356@gmail.com</code>（合作与交流）
     </li>
     <li>
-      CI/CD： <a href='https://github.com/features/actions' target='_blank'>GitHub Actions</a>
-    </li>
-    <li>
-      全站搜索： <a href='https://pagefind.app/' target='_blank'>Pagefind</a>
+      <strong>RSS 订阅</strong>：<a href='/rss.xml'>/rss.xml</a>（通过阅读器订阅文章更新）
     </li>
   </ul>
-
-  <Collapse title='关于「柳晓黑胡椒」'>
-    这是我在网络上的昵称（GitHub ID: lxhhj）。个人产品空间是我的数字自留地 ——
-    放我做的产品、写的文字、折腾的技术。
-  </Collapse>
 </PageLayout>
+
+<!-- 我能做什么 / 技术栈：样式与配色取自 vue-portfolio 线上版实测值（含暗色覆盖） -->
+<style is:global>
+  /* vue-portfolio 的面板与芯片配色（明/暗） */
+  .about-wi-panel,
+  .stack-shell {
+    --vpanel-bg: #f7f7f7;
+    --vpanel-border: rgba(0, 0, 0, 0.05);
+    --vchip-solid: #ececec;
+    --vchip-ghost-bg: #ffffff;
+    --vchip-ghost-border: rgba(0, 0, 0, 0.08);
+    --vborder-soft: rgba(0, 0, 0, 0.05);
+    --vcard: #ffffff;
+  }
+
+  .dark .about-wi-panel,
+  .dark .stack-shell {
+    --vpanel-bg: #161616;
+    --vpanel-border: rgba(255, 255, 255, 0.06);
+    --vchip-solid: #232323;
+    --vchip-ghost-bg: #131313;
+    --vchip-ghost-border: rgba(255, 255, 255, 0.09);
+    --vborder-soft: rgba(255, 255, 255, 0.06);
+    --vcard: #131313;
+  }
+
+  .about-wi-panel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 22px 18px;
+    border: 1px solid var(--vpanel-border);
+    border-radius: 24px;
+    background: var(--vpanel-bg);
+  }
+
+  .wchip {
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    line-height: 24px;
+    letter-spacing: -0.1px;
+    color: hsl(var(--foreground));
+    transform: translate(var(--jx), var(--jy)) rotate(var(--jr));
+    animation: chip-drift var(--dur) ease-in-out var(--del) infinite alternate;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  /* 悬停：摆正 + 弹簧放大（与 vue-portfolio 一致） */
+  .wchip:hover {
+    animation: none;
+    transform: translate(var(--jx), var(--jy)) rotate(0deg) scale(1.035);
+    position: relative;
+    z-index: 2;
+  }
+
+  /* 静止时的缓慢漂移 */
+  @keyframes chip-drift {
+    from {
+      transform: translate(var(--jx), var(--jy)) rotate(calc(var(--jr) - 0.45deg));
+    }
+    to {
+      transform: translate(var(--jx), var(--jy)) rotate(calc(var(--jr) + 0.45deg));
+    }
+  }
+
+  .wchip.solid {
+    background: var(--vchip-solid);
+  }
+
+  .wchip.ghost {
+    background: var(--vchip-ghost-bg);
+    border: 1px solid var(--vchip-ghost-border);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wchip {
+      animation: none;
+    }
+  }
+
+  /* 技术栈：StackPhysics 需要 vue-portfolio 的同名 CSS 变量（随 DOM 继承进 Vue 组件） */
+  .stack-shell {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    --border-soft: var(--vborder-soft);
+    --bg-soft: var(--vpanel-bg);
+    --card: var(--vcard);
+    --text: hsl(var(--foreground));
+    --text-muted: hsl(var(--muted-foreground));
+  }
+</style>

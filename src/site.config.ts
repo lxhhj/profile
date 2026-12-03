@@ -3,7 +3,7 @@ import type { CardListData, Config, IntegrationUserConfig, ThemeUserConfig } fro
 export const theme: ThemeUserConfig = {
   // [Basic]
   /** Title for your website. Will be used in metadata and as browser tab title. */
-  title: '柳晓黑胡椒-个人产品空间',
+  title: '柳晓Ai · 个人产品空间',
   /** Will be used in index page & copyright declaration */
   author: '柳晓黑胡椒',
   /** Description metadata for your website. Can be used in page metadata. */
@@ -48,9 +48,8 @@ export const theme: ThemeUserConfig = {
   /** Configure the header of your site. */
   header: {
     menu: [
-      { title: '首页', link: '/' },
-      { title: '博客', link: '/blog' },
-      { title: '项目', link: '/projects' },
+      { title: '产品与工具', link: '/projects' },
+      { title: '文章与攻略', link: '/blog' },
       { title: '关于', link: '/about' }
     ]
   },
@@ -59,12 +58,20 @@ export const theme: ThemeUserConfig = {
   footer: {
     // Year format
     year: `© ${new Date().getFullYear()}`,
-    links: [],
+    links: [
+      // Site policy link
+      {
+        title: '站点条款',
+        link: '/terms',
+        pos: 2 // position set to 2 will be appended to copyright line
+      }
+    ],
     /** Enable displaying a "Astro & Pure theme powered" link in your site's footer. */
     credits: true,
     /** Optional details about the social media accounts for this site. */
     social: [
       { icon: 'github', label: 'GitHub', href: 'https://github.com/lxhhj' },
+      { icon: 'x', label: 'X (Twitter)', href: 'https://x.com/liukun488669876' },
       { icon: 'rss', label: 'RSS', href: '/rss.xml' }
     ]
   },
@@ -103,8 +110,8 @@ export const integ: IntegrationUserConfig = {
     applyTip: [
       { name: 'Name', val: theme.title },
       { name: 'Desc', val: theme.description || 'Null' },
-      { name: 'Link', val: 'https://astro-pure.js.org/' },
-      { name: 'Avatar', val: 'https://astro-pure.js.org/favicon/favicon.ico' }
+      { name: 'Link', val: 'https://lxhhj.bond/' },
+      { name: 'Avatar', val: 'https://lxhhj.bond/favicon/favicon.ico' }
     ],
     // Cache avatars in `public/avatars/` to improve user experience.
     cacheAvatar: false
