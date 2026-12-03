@@ -4,9 +4,16 @@ import { z } from 'astro/zod'
 
 function removeDupsAndLowerCase(array: string[]) {
   if (!array.length) return array
-  const lowercaseItems = array.map((str) => str.toLowerCase())
-  const distinctItems = new Set(lowercaseItems)
-  return Array.from(distinctItems)
+  // 保留标签原大小写，仅按大小写不敏感去重
+  const seen = new Set<string>()
+  return array
+    .map((str) => str.trim())
+    .filter((str) => {
+      const key = str.toLowerCase()
+      if (seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
 }
 
 // Define blog collection
