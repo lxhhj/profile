@@ -72,3 +72,13 @@ const primaryColor = data.heroImage?.color ?? 'hsl(var(--primary) / var(--un-tex
 </PageLayout>
 
 {config.integ.mediumZoom.enable && <MediumZoom />}
+
+<script>
+  // 博文正文内的超链接一律新窗口打开(# 锚点除外)
+  document.querySelectorAll<HTMLElement>('.prose a[href]').forEach((a) => {
+    const href = a.getAttribute('href') || ''
+    if (href.startsWith('#')) return
+    a.setAttribute('target', '_blank')
+    a.setAttribute('rel', 'noopener noreferrer')
+  })
+</script>
