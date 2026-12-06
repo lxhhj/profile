@@ -116,7 +116,10 @@ onBeforeUnmount(() => {
       class="stack-pill"
       :style="{ background: p.color, color: p.dark ? '#1a1a1a' : '#ffffff' }"
     >
-      <img :src="`https://cdn.simpleicons.org/${p.slug}/${p.dark ? '1a1a1a' : 'ffffff'}`" alt="" />
+      <img
+        :src="p.localIcon || `https://cdn.simpleicons.org/${p.slug}/${p.dark ? '1a1a1a' : 'ffffff'}`"
+        alt=""
+      />
       {{ p.label }}
     </div>
     <button class="replay" type="button" title="Replay" aria-label="Replay" @click="replay">

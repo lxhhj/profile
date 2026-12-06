@@ -1,7 +1,6 @@
 ---
 import PFSearch from '@/components/search/PFSearch.astro'
-import { Button } from 'astro-pure/user'
-import PageLayout from '@/layouts/BaseLayout.astro'
+import ContentLayout from '@/layouts/ContentLayout.astro'
 import { integ } from '@/site-config'
 
 const meta = {
@@ -10,24 +9,17 @@ const meta = {
 }
 ---
 
-<PageLayout {meta}>
-  <Button title='Back' href='/blog' variant='back' />
-  <main class='mt-6 lg:mt-10'>
-    <div id='content-header' class='animate'>
-      <h1 class='mb-6 text-3xl font-medium'>搜索</h1>
-    </div>
+<ContentLayout meta={meta} back='/blog'>
+  <Fragment slot='header'>
+    <h1 class='text-2xl font-medium sm:mb-2 sm:text-3xl'>搜索</h1>
+    <p class='text-sm italic text-muted-foreground'>views | search</p>
+  </Fragment>
 
-    <div id='content' class='animate'>
-      {
-        integ.pagefind ? (
-          <>
-            <p>输入关键词，搜索站内文章与攻略。</p>
-            <PFSearch />
-          </>
-        ) : (
-          <p>搜索功能未启用。</p>
-        )
-      }
-    </div>
-  </main>
-</PageLayout>
+  <div id='content-header' class='animate'>
+    <p class='text-sm text-muted-foreground'>输入关键词，搜索站内文章与攻略。</p>
+  </div>
+
+  <div id='content' class='animate'>
+    {integ.pagefind ? <PFSearch /> : <p>搜索功能未启用。</p>}
+  </div>
+</ContentLayout>

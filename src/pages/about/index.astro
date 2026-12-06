@@ -27,18 +27,25 @@ const whatIDo = [
 ]
 
 const stackPills = [
-  { slug: 'vue', label: 'Vue', color: '#42b883' },
+  { slug: 'vue', label: 'Vue', color: '#ffffff', dark: true, localIcon: '/icons/vue.svg' },
   { slug: 'typescript', label: 'TypeScript', color: '#3178c6' },
   { slug: 'javascript', label: 'JavaScript', color: '#f7df1e', dark: true },
   { slug: 'nodedotjs', label: 'Node.js', color: '#5fa04e' },
   { slug: 'vite', label: 'Vite', color: '#646cff' },
   { slug: 'pinia', label: 'Pinia', color: '#f7d336', dark: true },
-  { slug: 'python', label: 'Python', color: '#3776ab' },
   { slug: 'docker', label: 'Docker', color: '#2496ed' },
   { slug: 'mysql', label: 'MySQL', color: '#4479a1' },
   { slug: 'redis', label: 'Redis', color: '#ff4438' },
   { slug: 'git', label: 'Git', color: '#f05032' },
-  { slug: 'linux', label: 'Linux', color: '#fcc624', dark: true }
+  { slug: 'linux', label: 'Linux', color: '#fcc624', dark: true },
+  { slug: 'cesium', label: 'Cesium', color: '#6caddf' },
+  { slug: 'threedotjs', label: 'Three.js', color: '#000000' },
+  { slug: 'webgl', label: 'WebGL', color: '#990000' },
+  { slug: 'postgresql', label: 'PostgreSQL', color: '#4169e1' },
+  { slug: 'osgeo', label: 'GeoServer', color: '#4cb05b' },
+  { slug: 'mqtt', label: 'EMQX', color: '#660066' },
+  { slug: 'qgis', label: 'QGIS', color: '#589632' },
+  { slug: 'arcgis', label: 'ArcMap', color: '#2c7ac3' }
 ]
 
 // 产品卡片（占位数据，来自个人作品集）
@@ -64,7 +71,7 @@ function chipJitter(i) {
 
 <PageLayout title='关于我' {headings} comment view>
   {/* hello */}
-  <h2 id='hello'>你好，我是柳晓黑胡椒</h2>
+  <h2 id='hello' class='mt-[20px]'>你好，我是柳晓黑胡椒</h2>
   <p>
     你好！我是<strong>柳晓黑胡椒</strong>。一名喜欢把想法变成实用、精工软件的全栈工程师。我关注产品的整体
     —— 从产品思考、系统设计，到动手写代码。
@@ -73,11 +80,11 @@ function chipJitter(i) {
     这些年我做过 Web 平台、后端服务、数据工具和移动应用。领域在变，但方法始终不变：找到真实的问题，把它简化，然后持续构建直到可用。
   </p>
   <p>我热爱创造。我的目标是用能真正跑起来的产品，让日常生活更轻松一点 —— 同时在路上不断学习。</p>
-  <p>
-    motto: ***
-    <!--运气，只是机会碰巧撞上了你的努力-->
+   <!--<p>
+    motto: 运气，只是机会碰巧撞上了你的努力
     <Spoiler>&nbsp;全栈工程师(gis) · 系统架构 · AI Native探索者 · 产品业务人&nbsp;</Spoiler>
   </p>
+  -->
 
   {/* products */}
   <h2 id='products'>做过的一些产品</h2>
