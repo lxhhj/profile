@@ -1,196 +1,910 @@
 ---
-// TaskCoral · 任务夹 产品主页
-import PageLayout from '@/layouts/BaseLayout.astro'
+// TaskCoral · 任务夹 —— 独立暗色科技风产品落地页(自带导航与配色,不走站点主题)
 import { product, flowSteps, principles, features, versions, guideSteps } from './data'
-
-const meta = {
-  description: product.description,
-  title: product.name + ' — ' + product.category
-}
 ---
 
-<PageLayout meta={meta}>
-  <main class='flex w-full flex-col items-center'>
-  <!-- Hero -->
-  <section class='animate w-full px-6 pt-14 pb-16 text-center sm:pt-20 sm:pb-24'>
-    <span
-      class='inline-flex items-center gap-x-2 rounded-md border border-primary/25 bg-primary/10 px-2.5 py-0.5 font-mono text-xs font-medium text-primary'
-    >
-      {product.category} · {product.channel} {product.version}
-    </span>
-    <h1 class='mt-5 text-4xl font-bold tracking-tight text-foreground sm:text-5xl'>
-      好工具，<br class='sm:hidden' />就在桌面触手可及。
-    </h1>
-    <p class='mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground'>
-      {product.description}
-    </p>
-    <div class='mt-8 flex flex-wrap items-center justify-center gap-3'>
-      <a
-        href={product.download.url}
-        class='inline-flex items-center gap-x-2 rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-sm transition-all hover:opacity-90 hover:shadow-md'
-        download
-      >
-        ⬇ {product.download.label}
-        <span class='opacity-75'>({product.download.fileLabel})</span>
-      </a>
-      <a
-        href='#how'
-        class='inline-flex items-center gap-x-2 rounded-md border border-border bg-background px-6 py-3 text-sm font-medium text-foreground shadow-xs transition-colors hover:border-primary/40 hover:text-primary'
-      >
-        看看怎么用
-      </a>
-    </div>
-    <div class='mt-6 inline-flex items-center gap-x-2 rounded-md border border-border/80 bg-background/90 px-3 py-1.5 font-mono text-xs text-muted-foreground shadow-xs'>
-      <span class='font-semibold text-primary'>Ctrl + K</span>
-      <span>全局搜索任务</span>
-    </div>
-  </section>
-
-  <!-- 真实操作流程:promo 视频 + 三步 -->
-  <section id='how' class='animate w-full px-6 pb-24'>
-    <div class='mb-5 text-center'>
-      <p class='text-xs text-muted-foreground'>{product.promo.eyebrow}</p>
-      <h2 class='mt-1.5 text-2xl font-bold text-foreground sm:text-3xl'>{product.promo.title}</h2>
-      <p class='mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground'>
-        {product.promo.description}
-      </p>
-    </div>
-    <video
-      controls
-      preload='metadata'
-      poster={product.promo.poster}
-      src={product.promo.video}
-      class='mx-auto aspect-video w-full max-w-4xl rounded-xl border border-border/70 shadow-lg'
-    ></video>
-    <div class='mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-3'>
-      {
-        flowSteps.map((step) => (
-          <div class='rounded-xl border border-border/70 bg-background/60 p-5 text-center'>
-            <span class='font-mono text-xs font-semibold text-primary'>{step.no}</span>
-            <h3 class='mt-1.5 text-base font-semibold text-foreground'>{step.title}</h3>
-            <p class='mt-2 text-xs leading-relaxed text-muted-foreground'>{step.description}</p>
-          </div>
-        ))
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TaskCoral · 任务夹 — Windows 桌面四象限任务小组件</title>
+    <meta name="description" content={product.description} />
+    <style is:global>
+      /* ============ 独立暗色设计系统 ============ */
+      :root {
+        --tc-bg: #05070d;
+        --tc-panel: rgba(148, 163, 184, 0.04);
+        --tc-border: rgba(148, 163, 184, 0.14);
+        --tc-text: #e2e8f0;
+        --tc-muted: #8b98ad;
+        --tc-coral: #ff6b6b;
+        --tc-cyan: #22d3ee;
+        --tc-gold: #fbbf24;
+        --tc-font: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif;
+        --tc-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
       }
-    </div>
-  </section>
 
-  <!-- 设计原则 -->
-  <section class='w-full bg-muted/40 px-6 py-20'>
-    <div class='mx-auto max-w-4xl text-center'>
-      <h2 class='text-2xl font-bold text-foreground sm:text-3xl'>设计原则</h2>
-      <p class='mt-3 text-muted-foreground'>专注做一件小事，并把它做好。</p>
-    </div>
-    <div class='mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-3'>
-      {
-        principles.map((it) => (
-          <div class='rounded-xl border border-border/60 bg-background p-6 text-center'>
-            <span class='font-mono text-xs font-semibold text-primary'>{it.no}</span>
-            <h3 class='mt-2 text-lg font-semibold text-foreground'>{it.title}</h3>
-            <p class='mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm'>{it.description}</p>
-          </div>
-        ))
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
       }
-    </div>
-  </section>
 
-  <!-- 硬核细节 -->
-  <section class='w-full px-6 py-20'>
-    <div class='mx-auto max-w-4xl'>
-      <h2 class='text-center text-2xl font-bold text-foreground sm:text-3xl'>花过心思的细节</h2>
-      <p class='mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground'>
-        2581 行手写代码里，有相当一部分花在「用户感觉不到、但缺了就难受」的地方。
-      </p>
-      <div class='mt-10 flex flex-col gap-10'>
-        {
-          features.map((f, i) => (
-            <div class={`flex flex-col items-center gap-6 ${i % 2 === 1 ? 'sm:flex-row-reverse' : 'sm:flex-row'}`}>
-              <div class='min-w-0 flex-1'>
-                <h3 class='text-lg font-semibold text-foreground'>{f.title}</h3>
-                <p class='mt-2 text-sm leading-relaxed text-muted-foreground'>{f.description}</p>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--tc-bg);
+        color: var(--tc-text);
+        font-family: var(--tc-font);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      section[id],
+      div[id^='tc-'] {
+        scroll-margin-top: 84px;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img,
+      video {
+        max-width: 100%;
+        display: block;
+      }
+
+      .tc-wrap {
+        width: 100%;
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* ============ 导航栏 ============ */
+      .tc-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        background: rgba(5, 7, 13, 0.82);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--tc-border);
+      }
+
+      .tc-nav-inner {
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 0 24px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .tc-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 15px;
+        white-space: nowrap;
+      }
+
+      .tc-brand img {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+      }
+
+      .tc-brand .en {
+        color: var(--tc-cyan);
+        font-family: var(--tc-mono);
+        font-size: 13px;
+      }
+
+      .tc-links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .tc-links a {
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        color: var(--tc-muted);
+        transition:
+          color 0.2s,
+          background 0.2s;
+      }
+
+      .tc-links a:hover {
+        color: var(--tc-text);
+        background: rgba(148, 163, 184, 0.08);
+      }
+
+      .tc-nav-cta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .tc-btn-back {
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--tc-border);
+        font-size: 13px;
+        color: var(--tc-muted);
+        transition:
+          color 0.2s,
+          border-color 0.2s;
+      }
+
+      .tc-btn-back:hover {
+        color: var(--tc-text);
+        border-color: rgba(148, 163, 184, 0.4);
+      }
+
+      /* 关于作者:高亮按钮(青色描边发光) */
+      .tc-btn-about {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 16px;
+        border-radius: 8px;
+        border: 1px solid rgba(34, 211, 238, 0.55);
+        background: rgba(34, 211, 238, 0.12);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--tc-cyan);
+        box-shadow: 0 0 14px rgba(34, 211, 238, 0.18);
+        transition:
+          background 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .tc-btn-about:hover {
+        background: rgba(34, 211, 238, 0.22);
+        box-shadow: 0 0 22px rgba(34, 211, 238, 0.35);
+      }
+
+      .tc-btn-dl-nav {
+        padding: 6px 14px;
+        border-radius: 8px;
+        background: var(--tc-coral);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        transition: opacity 0.2s;
+      }
+
+      .tc-btn-dl-nav:hover {
+        opacity: 0.85;
+      }
+
+      @media (max-width: 860px) {
+        .tc-links {
+          display: none;
+        }
+      }
+
+      /* ============ Hero ============ */
+      .tc-hero {
+        position: relative;
+        padding: 140px 24px 96px;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      /* 光晕 + 网格背景 */
+      .tc-hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(600px 300px at 30% 10%, rgba(255, 107, 107, 0.14), transparent 70%),
+          radial-gradient(700px 350px at 70% 20%, rgba(34, 211, 238, 0.12), transparent 70%);
+        pointer-events: none;
+      }
+
+      .tc-hero::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+        background-size: 44px 44px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 75%);
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 75%);
+        pointer-events: none;
+      }
+
+      .tc-hero > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .tc-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(34, 211, 238, 0.35);
+        background: rgba(34, 211, 238, 0.08);
+        font-family: var(--tc-mono);
+        font-size: 12px;
+        color: var(--tc-cyan);
+        letter-spacing: 0.5px;
+      }
+
+      .tc-badge .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--tc-coral);
+        box-shadow: 0 0 8px var(--tc-coral);
+      }
+
+      .tc-h1 {
+        margin-top: 24px;
+        font-size: clamp(34px, 6vw, 56px);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -1px;
+      }
+
+      .tc-h1 .grad {
+        background: linear-gradient(100deg, var(--tc-coral), var(--tc-cyan));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .tc-hero-desc {
+        margin: 22px auto 0;
+        max-width: 640px;
+        font-size: 16px;
+        line-height: 1.75;
+        color: var(--tc-muted);
+      }
+
+      .tc-cta-row {
+        margin-top: 36px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .tc-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 28px;
+        border-radius: 12px;
+        background: linear-gradient(120deg, var(--tc-coral), #ff8f6b);
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+        box-shadow:
+          0 8px 30px rgba(255, 107, 107, 0.35),
+          0 2px 6px rgba(0, 0, 0, 0.3);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s,
+          opacity 0.2s;
+      }
+
+      .tc-btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 36px rgba(255, 107, 107, 0.45);
+      }
+
+      .tc-btn-primary .size {
+        font-weight: 400;
+        opacity: 0.85;
+        font-size: 12px;
+      }
+
+      .tc-btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 24px;
+        border-radius: 12px;
+        border: 1px solid var(--tc-border);
+        background: rgba(148, 163, 184, 0.06);
+        font-size: 15px;
+        color: var(--tc-text);
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+      }
+
+      .tc-btn-ghost:hover {
+        border-color: var(--tc-cyan);
+        color: var(--tc-cyan);
+      }
+
+      .tc-stats {
+        margin-top: 36px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 40px;
+        font-family: var(--tc-mono);
+        font-size: 13px;
+        color: var(--tc-muted);
+      }
+
+      .tc-stats b {
+        color: var(--tc-text);
+        font-weight: 600;
+      }
+
+      /* ============ 通用区块 ============ */
+      .tc-section {
+        padding: 88px 24px;
+      }
+
+      .tc-eyebrow {
+        text-align: center;
+        font-family: var(--tc-mono);
+        font-size: 12px;
+        letter-spacing: 2px;
+        color: var(--tc-cyan);
+      }
+
+      .tc-h2 {
+        margin-top: 12px;
+        text-align: center;
+        font-size: clamp(24px, 4vw, 34px);
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+
+      .tc-h2-desc {
+        margin: 14px auto 0;
+        max-width: 620px;
+        text-align: center;
+        font-size: 14px;
+        line-height: 1.75;
+        color: var(--tc-muted);
+      }
+
+      .tc-card {
+        border: 1px solid var(--tc-border);
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(148, 163, 184, 0.06), rgba(148, 163, 184, 0.02));
+        padding: 24px;
+        transition:
+          border-color 0.25s,
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+
+      .tc-card:hover {
+        border-color: rgba(34, 211, 238, 0.45);
+        transform: translateY(-4px);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      .tc-card h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--tc-text);
+      }
+
+      .tc-card p {
+        margin-top: 10px;
+        font-size: 13px;
+        line-height: 1.75;
+        color: var(--tc-muted);
+      }
+
+      .tc-mono {
+        font-family: var(--tc-mono);
+        font-size: 12px;
+        color: var(--tc-cyan);
+      }
+
+      /* ============ 流程(视频 + 三步) ============ */
+      .tc-video {
+        width: 100%;
+        max-width: 960px;
+        margin: 40px auto 0;
+        border-radius: 16px;
+        border: 1px solid var(--tc-border);
+        box-shadow:
+          0 24px 80px rgba(0, 0, 0, 0.5),
+          0 0 60px rgba(34, 211, 238, 0.08);
+        display: block;
+        background: #000;
+      }
+
+      .tc-steps {
+        max-width: 960px;
+        margin: 32px auto 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      @media (max-width: 760px) {
+        .tc-steps {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .tc-step {
+        border: 1px solid var(--tc-border);
+        border-radius: 14px;
+        background: rgba(148, 163, 184, 0.04);
+        padding: 22px;
+      }
+
+      .tc-step .no {
+        font-family: var(--tc-mono);
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--tc-cyan);
+      }
+
+      .tc-step h3 {
+        margin-top: 8px;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--tc-text);
+      }
+
+      .tc-step p {
+        margin-top: 8px;
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--tc-muted);
+      }
+
+      /* ============ 设计原则 ============ */
+      .tc-principles {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        max-width: 960px;
+        margin: 40px auto 0;
+      }
+
+      @media (max-width: 760px) {
+        .tc-principles {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .tc-principle {
+        text-align: center;
+        border: 1px solid var(--tc-border);
+        border-radius: 16px;
+        padding: 28px 24px;
+        background: linear-gradient(180deg, rgba(34, 211, 238, 0.05), transparent);
+      }
+
+      .tc-principle .no {
+        font-family: var(--tc-mono);
+        font-size: 12px;
+        color: var(--tc-cyan);
+      }
+
+      .tc-principle h3 {
+        margin-top: 10px;
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      .tc-principle p {
+        margin-top: 10px;
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--tc-muted);
+      }
+
+      /* ============ 硬核细节(图文交错) ============ */
+      .tc-feature {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        margin-top: 64px;
+      }
+
+      .tc-feature.flip {
+        flex-direction: row-reverse;
+      }
+
+      @media (max-width: 860px) {
+        .tc-feature {
+          flex-direction: column;
+          gap: 24px;
+        }
+      }
+
+      .tc-feature .txt {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .tc-feature .txt h3 {
+        font-size: 19px;
+        font-weight: 700;
+      }
+
+      .tc-feature .txt p {
+        margin-top: 12px;
+        font-size: 14px;
+        line-height: 1.8;
+        color: var(--tc-muted);
+      }
+
+      .tc-feature .txt .tag {
+        display: inline-block;
+        margin-bottom: 12px;
+        padding: 3px 10px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 107, 107, 0.35);
+        background: rgba(255, 107, 107, 0.08);
+        font-family: var(--tc-mono);
+        font-size: 11px;
+        color: var(--tc-coral);
+      }
+
+      .tc-feature img {
+        flex-shrink: 0;
+        width: 100%;
+        max-width: 440px;
+        border-radius: 12px;
+        border: 1px solid var(--tc-border);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      }
+
+      /* ============ 版本迭代 ============ */
+      .tc-versions {
+        max-width: 960px;
+        margin: 40px auto 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      @media (max-width: 760px) {
+        .tc-versions {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .tc-version {
+        border-radius: 14px;
+        border: 1px solid var(--tc-border);
+        background: rgba(148, 163, 184, 0.04);
+        padding: 24px;
+      }
+
+      .tc-version .ver {
+        font-family: var(--tc-mono);
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--tc-cyan);
+      }
+
+      .tc-version h3 {
+        margin-top: 6px;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .tc-version p {
+        margin-top: 10px;
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--tc-muted);
+      }
+
+      /* ============ 使用指引 ============ */
+      .tc-guide {
+        max-width: 960px;
+        margin: 40px auto 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      @media (max-width: 760px) {
+        .tc-guide {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .tc-guide-item {
+        border-radius: 14px;
+        border: 1px solid var(--tc-border);
+        padding: 24px;
+        background: rgba(148, 163, 184, 0.04);
+      }
+
+      .tc-guide-item .no {
+        font-family: var(--tc-mono);
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--tc-cyan);
+        opacity: 0.9;
+      }
+
+      .tc-guide-item h3 {
+        margin-top: 10px;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .tc-guide-item p {
+        margin-top: 8px;
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--tc-muted);
+      }
+
+      /* ============ 底部 CTA ============ */
+      .tc-cta {
+        max-width: 960px;
+        margin: 0 auto;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 107, 107, 0.3);
+        background:
+          radial-gradient(500px 240px at 50% 0%, rgba(255, 107, 107, 0.16), transparent 70%),
+          linear-gradient(180deg, rgba(34, 211, 238, 0.06), transparent);
+        padding: 56px 32px;
+        text-align: center;
+      }
+
+      .tc-cta .badge {
+        display: inline-flex;
+        padding: 4px 12px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 107, 107, 0.35);
+        background: rgba(255, 107, 107, 0.1);
+        font-family: var(--tc-mono);
+        font-size: 12px;
+        color: var(--tc-coral);
+      }
+
+      .tc-cta h2 {
+        margin-top: 16px;
+        font-size: clamp(24px, 4vw, 34px);
+        font-weight: 800;
+      }
+
+      .tc-cta .note {
+        margin: 14px auto 0;
+        max-width: 520px;
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--tc-muted);
+      }
+
+      .tc-cta .tc-btn-primary {
+        margin-top: 28px;
+      }
+
+      /* ============ 页脚 ============ */
+      .tc-footer {
+        border-top: 1px solid var(--tc-border);
+        padding: 32px 24px 40px;
+        text-align: center;
+        font-size: 13px;
+        color: var(--tc-muted);
+      }
+
+      .tc-footer a {
+        color: var(--tc-text);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .tc-footer a:hover {
+        color: var(--tc-cyan);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 导航栏:返回主页 + 锚点 -->
+    <nav class='tc-nav'>
+      <div class='tc-nav-inner'>
+        <a class='tc-brand' href='#top'>
+          <img src='/static/TaskCoral/compass-icon.png' alt='TaskCoral 罗盘图标' />
+          <span>TaskCoral <span class='en'>· 任务夹</span></span>
+        </a>
+        <div class='tc-links'>
+          <a href='#how'>快速上手</a>
+          <a href='#principles'>设计原则</a>
+          <a href='#features'>硬核细节</a>
+          <a href='#versions'>版本迭代</a>
+          <a href='#guide'>使用指引</a>
+        </div>
+        <div class='tc-nav-cta'>
+          <a class='tc-btn-about' href='/'>关于作者</a>
+          <a class='tc-btn-dl-nav' href='#download'>下载</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class='tc-hero' id='top'>
+      <span class='tc-badge'><span class='dot'></span>{product.category} · {product.channel} {product.version}</span>
+      <h1 class='tc-h1'>好工具，<br />就在桌面<span class='grad'>触手可及</span>。</h1>
+      <p class='tc-hero-desc'>{product.description}</p>
+      <div class='tc-cta-row'>
+        <a class='tc-btn-primary' href={product.download.url} download>
+          ⬇ 下载绿色版 <span class='size'>· 78 MB</span>
+        </a>
+        <a class='tc-btn-ghost' href='#how'>看看怎么用 ↓</a>
+      </div>
+      <div class='tc-stats'>
+        <span><b>2581</b> 行手写代码</span>
+        <span><b>0</b> 运行时依赖</span>
+        <span><b>3</b> 道自动化验证关</span>
+        <span><b>{product.version}</b> · {product.releasedAt} 发布</span>
+      </div>
+    </header>
+
+    <!-- 快速上手:promo 视频 + 三步流程 -->
+    <section class='tc-section' id='how'>
+      <div class='tc-wrap'>
+        <p class='tc-eyebrow'>{product.promo.eyebrow}</p>
+        <h2 class='tc-h2'>{product.promo.title}</h2>
+        <p class='tc-h2-desc'>{product.promo.description}</p>
+        <video class='tc-video' controls preload='metadata' poster={product.promo.poster} src={product.promo.video}></video>
+        <div class='tc-steps'>
+          {
+            flowSteps.map((step) => (
+              <div class='tc-step'>
+                <span class='no'>{step.no}</span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
               </div>
-              {f.image && (
-                <img
-                  src={f.image}
-                  alt={f.alt}
-                  loading='lazy'
-                  class='w-full max-w-sm shrink-0 rounded-lg border border-border/60 shadow-md'
-                />
-              )}
-            </div>
-          ))
-        }
+            ))
+          }
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 版本迭代 -->
-  <section class='w-full bg-muted/40 px-6 py-20'>
-    <div class='mx-auto max-w-4xl'>
-      <h2 class='text-center text-2xl font-bold text-foreground sm:text-3xl'>版本迭代</h2>
-      <p class='mt-3 text-center text-muted-foreground'>三个版本，每个功能点都过三道验证关才发版。</p>
-      <div class='mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3'>
-        {
-          versions.map((v) => (
-            <div class='rounded-xl border border-border/60 bg-background p-6'>
-              <span class='font-mono text-sm font-semibold text-primary'>{v.version}</span>
-              <h3 class='mt-1 text-base font-semibold text-foreground'>{v.name}</h3>
-              <p class='mt-2 text-xs leading-relaxed text-muted-foreground'>{v.description}</p>
-            </div>
-          ))
-        }
+    <!-- 设计原则 -->
+    <section class='tc-section' id='principles'>
+      <div class='tc-wrap'>
+        <p class='tc-eyebrow'>设计原则</p>
+        <h2 class='tc-h2'>专注做一件小事，并把它做好。</h2>
+        <p class='tc-h2-desc'>不堆砌冗余配置，保持轻量与克制——2581 行手写代码、零运行时依赖，换来的是最低的心智负担。</p>
+        <div class='tc-principles'>
+          {
+            principles.map((it) => (
+              <div class='tc-principle'>
+                <span class='no'>{it.no}</span>
+                <h3>{it.title}</h3>
+                <p>{it.description}</p>
+              </div>
+            ))
+          }
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 使用指引 -->
-  <section class='w-full px-6 py-20'>
-    <div class='mx-auto max-w-4xl'>
-      <h2 class='text-center text-2xl font-bold text-foreground sm:text-3xl'>三步开始使用</h2>
-      <p class='mt-3 text-center text-muted-foreground'>无需安装流程，下载即用。</p>
-      <div class='mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3'>
-        {
-          guideSteps.map((s) => (
-            <div class='rounded-xl border border-border/60 bg-background p-6'>
-              <span class='font-mono text-2xl font-bold text-primary'>{s.no}</span>
-              <h3 class='mt-2 text-base font-semibold text-foreground'>{s.title}</h3>
-              <p class='mt-2 text-xs leading-relaxed text-muted-foreground'>{s.description}</p>
-            </div>
-          ))
-        }
+    <!-- 硬核细节 -->
+    <section class='tc-section' id='features'>
+      <div class='tc-wrap'>
+        <p class='tc-eyebrow'>硬核细节</p>
+        <h2 class='tc-h2'>花过心思的细节</h2>
+        <p class='tc-h2-desc'>
+          2581 行里有相当一部分花在「用户感觉不到、但缺了就难受」的地方——这四个点最费头发。
+        </p>
+        <div class='mt-16'>
+          {
+            features.map((f, i) => (
+              <div class={`tc-feature ${i % 2 === 1 ? 'flip' : ''}`}>
+                <div class='txt'>
+                  <span class='tag'>细节 {String(i + 1).padStart(2, '0')}</span>
+                  <h3>{f.title}</h3>
+                  <p>{f.description}</p>
+                </div>
+                {f.image && <img src={f.image} alt={f.alt} loading='lazy' />}
+              </div>
+            ))
+          }
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 底部 CTA -->
-  <section class='w-full px-6 pb-24'>
-    <div class='mx-auto max-w-4xl rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/10 via-background to-muted/40 px-8 py-12 text-center'>
-      <span class='inline-flex items-center rounded-md border border-primary/25 bg-primary/10 px-2.5 py-0.5 font-mono text-xs text-primary'>
-        {product.channel} {product.version} · {product.releasedAt} 发布
-      </span>
-      <h2 class='mt-4 text-2xl font-bold text-foreground sm:text-3xl'>获取 TaskCoral · 任务夹</h2>
-      <p class='mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground'>
-        绿色版单文件，双击即用，无需安装。应用未签名，首次运行时 Windows
-        SmartScreen 会提示未知发布者，点击「仍要运行」即可——详见仓库 README 的说明。
-      </p>
-      <div class='mt-8 flex flex-wrap items-center justify-center gap-3'>
-        <a
-          href={product.download.url}
-          download
-          class='inline-flex items-center gap-x-2 rounded-md bg-primary px-8 py-3.5 text-sm font-medium text-primary-foreground shadow-sm transition-opacity hover:opacity-90'
-        >
-          ⬇ {product.download.label}（{product.download.fileLabel}）
+    <!-- 版本迭代 -->
+    <section class='tc-section' id='versions'>
+      <div class='tc-wrap'>
+        <p class='tc-eyebrow'>版本迭代</p>
+        <h2 class='tc-h2'>从基础盘到品牌化</h2>
+        <p class='tc-h2-desc'>三个版本，每个功能点都先过「node --check → CDP 自动化回归 → 备份目录检查」三道关，才允许发版。</p>
+        <div class='tc-versions'>
+          {
+            versions.map((v) => (
+              <div class='tc-version'>
+                <span class='ver'>{v.version}</span>
+                <h3>{v.name}</h3>
+                <p>{v.description}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 使用指引 -->
+    <section class='tc-section' id='guide'>
+      <div class='tc-wrap'>
+        <p class='tc-eyebrow'>使用指引</p>
+        <h2 class='tc-h2'>三步开始使用</h2>
+        <p class='tc-h2-desc'>无需安装流程，下载即用。</p>
+        <div class='tc-guide'>
+          {
+            guideSteps.map((s) => (
+              <div class='tc-guide-item'>
+                <span class='no'>{s.no}</span>
+                <h3>{s.title}</h3>
+                <p>{s.description}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部 CTA -->
+    <section class='tc-section' id='download'>
+      <div class='tc-cta'>
+        <span class='badge'>{product.channel} {product.version} · {product.releasedAt} 发布</span>
+        <h2>获取 TaskCoral · 任务夹</h2>
+        <p class='note'>
+          绿色版单文件，双击即用，无需安装。应用未购买代码签名证书，首次运行时 Windows
+          SmartScreen 会提示未知发布者，点击「仍要运行」即可——完整说明见仓库 README。
+        </p>
+        <a class='tc-btn-primary' href={product.download.url} download>
+          ⬇ 获取 TaskCoral 绿色版 <span class='size'>· {product.download.fileLabel}</span>
         </a>
-        <a
-          href='https://github.com/lxhhj/gdh'
-          target='_blank'
-          rel='noopener noreferrer'
-          class='inline-flex items-center rounded-md border border-border bg-background px-6 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary'
-        >
-          GitHub 仓库
-        </a>
       </div>
-    </div>
-  </section>
-  </main>
-</PageLayout>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class='tc-footer'>
+      © {new Date().getFullYear()} 柳晓Ai · TaskCoral · 任务夹 ｜
+      <a href='/'>返回主页</a> ｜ <a href='/blog'>博客</a> ｜
+      <a href='https://github.com/lxhhj/gdh' target='_blank' rel='noopener noreferrer'>GitHub</a>
+    </footer>
+
+    <script>
+      // 平滑滚动已由 CSS scroll-behavior 处理;这里做导航栏滚动高亮的轻量实现
+      document.querySelectorAll('.tc-links a').forEach((a) => {
+        a.addEventListener('click', () => {
+          document.querySelectorAll('.tc-links a').forEach((x) => (x.style.color = ''))
+          a.style.color = 'var(--tc-cyan)'
+        })
+      })
+    </script>
+  </body>
+</html>

@@ -245,7 +245,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
                 <div class='mt-3.5 flex items-center justify-between gap-2 border-t border-border/45 pt-2.5 text-xs'>
                   <span class='text-muted-foreground'>{p.cat}</span>
                   <a href={p.link} target='_blank' rel='noopener noreferrer' class='font-medium text-primary no-underline hover:underline'>
-                    查看项目 ↗
+                    {p.linkLabel ?? '查看项目 ↗'}
                   </a>
                 </div>
               </article>
