@@ -378,12 +378,12 @@ const pad = (n: number) => String(n).padStart(2, '0')
 
   // 公众号弹窗 + 微信号复制(占位内容来自参考站,上线前替换为自己的)
   const dlg = document.getElementById('wechat-mp-dialog')
-  document.getElementById('open-wechat-mp-dialog')?.addEventListener('click', () => dlg?.showModal())
+  document.getElementById('open-wechat-mp-dialog')?.addEventListener('click', () => (dlg as HTMLDialogElement)?.showModal())
   dlg?.addEventListener('click', (e) => {
-    if (e.target === dlg) dlg.close()
+    if (e.target === dlg) (dlg as HTMLDialogElement).close()
   })
 
-  const copyText = async (text, label) => {
+  const copyText = async (text: string, label: string) => {
     try {
       await navigator.clipboard.writeText(text)
       document.dispatchEvent(new CustomEvent('toast', { detail: { message: `已复制${label}` } }))

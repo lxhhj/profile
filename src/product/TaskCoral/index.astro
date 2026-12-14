@@ -901,8 +901,8 @@ import { product, flowSteps, principles, features, versions, guideSteps } from '
       // 平滑滚动已由 CSS scroll-behavior 处理;这里做导航栏滚动高亮的轻量实现
       document.querySelectorAll('.tc-links a').forEach((a) => {
         a.addEventListener('click', () => {
-          document.querySelectorAll('.tc-links a').forEach((x) => (x.style.color = ''))
-          a.style.color = 'var(--tc-cyan)'
+          document.querySelectorAll('.tc-links a').forEach((x) => { (x as HTMLElement).style.color = '' })
+          ;(a as HTMLElement).style.color = 'var(--tc-cyan)'
         })
       })
     </script>
