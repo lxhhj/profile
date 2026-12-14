@@ -157,8 +157,6 @@ npm run dist
 
 产品主页在 [lxhhj.bond](https://lxhhj.bond)，托盘菜单里"关于"一键可达。
 
-【下篇预告：光有产品还不够，我用 Remotion 给 TaskCoral 写了条代码生成的宣传片——每一帧都是 React 组件，下篇拆渲染管线和踩坑。】
-
 我是柳晓黑胡椒，平时主要记录自己实测过的 AI 工具、独立开发踩坑和产品上线的过程。
 
 #AI #Electron #webview2
