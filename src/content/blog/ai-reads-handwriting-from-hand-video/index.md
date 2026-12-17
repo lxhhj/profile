@@ -151,13 +151,4 @@ language: '中文'
 
 要是你也试了，欢迎在评论区告诉我它猜没猜对，尤其是写草字和连笔的情况。
 
-## 资料出处
-
-- OpenAI《Introducing GPT‑6.3 Astra》发布页：[openai.com](https://openai.com/index/introducing-gpt-6-3-astra/)
-- OpenAI API 定价页（视频理解计费、gpt-6.3-astra 价格）：[platform.openai.com](https://platform.openai.com/docs/pricing)
-- GPT-6.3 Astra 官方说明页（发布日期 2026 年 12 月 11 日）：[learn.chatgpt.com](https://learn.chatgpt.com/docs/whats-new/gpt-63-astra)
-- DataCamp 发布当天报道（LVBench 数字与“限制尚未公布”的转述来源）：[datacamp.com](https://www.datacamp.com/zh/blog/gpt-6-3-astra)
-- Mukherjee 等《Fingertip Detection and Tracking for Recognition of Air-Writing in Videos》，2018：[arXiv:1809.03016](https://arxiv.org/abs/1809.03016)
-- Guo 等《mmPencil: Toward Writing-Style-Independent In-Air Handwriting Recognition via mmWave Radar and Large Vision-Language Model》，2026：[arXiv:2610.23419](https://arxiv.org/abs/2610.23419)
-
 我是柳晓黑胡椒，平时主要记录自己实测过的 AI 工具、独立开发踩坑和产品上线的过程。
